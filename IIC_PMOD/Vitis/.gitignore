@@ -1,0 +1,8 @@
+.Xil
+.metadata
+RemoteSystemsTempFiles
+.analytics
+*.log
+*/Debug
+IIC_PMOD/
+*/_ide

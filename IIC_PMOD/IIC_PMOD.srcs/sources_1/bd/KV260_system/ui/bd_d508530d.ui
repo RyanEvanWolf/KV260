@@ -1,0 +1,46 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.725511",
+   "Default View_TopLeft":"-879,-135",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace portBus PMOD_I2C -pg 1 -lvl 9 -x 2040 -y 410 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 3 -x -140 -y 110 -defaultsOSRD
+preplace inst system_ila_0 -pg 1 -lvl 7 -x 1580 -y 200 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 3 -x -140 -y 320 -defaultsOSRD
+preplace inst axi_iic_0 -pg 1 -lvl 5 -x 1100 -y 540 -defaultsOSRD
+preplace inst INPUT_CONCAT -pg 1 -lvl 6 -x 1370 -y 410 -defaultsOSRD
+preplace inst SCL_O -pg 1 -lvl 8 -x 1780 -y 790 -defaultsOSRD
+preplace inst SDA_O -pg 1 -lvl 8 -x 1780 -y 690 -defaultsOSRD
+preplace inst TRI_CONCAT -pg 1 -lvl 6 -x 1370 -y 530 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 4 -x 400 -y 110 -defaultsOSRD
+preplace inst I2C_IOBUF_0 -pg 1 -lvl 8 -x 1780 -y 490 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 2 -x -620 -y 120 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 1 -x -810 -y 110 -defaultsOSRD
+preplace netloc I2C_IOBUF_0_o 1 6 3 1490 490 1680 420 1880
+preplace netloc INPUT_CONCAT_dout 1 6 2 1470 480 N
+preplace netloc Net 1 8 1 1890J 410n
+preplace netloc SCL_O_Dout 1 5 4 1260J 600 NJ 600 N 600 1890
+preplace netloc SDA_O_Dout 1 5 4 1240J 610 NJ 610 N 610 1880
+preplace netloc TRI_CONCAT_dout 1 6 2 1480 500 N
+preplace netloc axi_iic_0_iic2intc_irpt 1 1 5 -720 0 NJ 0 NJ 0 NJ 0 1230
+preplace netloc axi_iic_0_scl_o 1 5 1 1240 400n
+preplace netloc axi_iic_0_scl_t 1 5 1 N 520
+preplace netloc axi_iic_0_sda_o 1 5 1 1250 420n
+preplace netloc axi_iic_0_sda_t 1 5 1 1270 540n
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 3 2 260 560 N
+preplace netloc xlconcat_0_dout 1 2 1 N 120
+preplace netloc xlconstant_0_dout 1 1 1 N 110
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 2 5 -460 10 180 190 970 170 N 170 N
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 2 2 -450 20 170
+preplace netloc smartconnect_0_M00_AXI 1 4 1 540 110n
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 3 1 N 90
+levelinfo -pg 1 -890 -810 -620 -140 400 1100 1370 1580 1780 2040
+pagesize -pg 1 -db -bbox -sgen -890 -230 2320 1480
+"
+}
+{
+   "da_axi4_cnt":"1",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}

@@ -1,0 +1,83 @@
+From b8f7674d92f825777baf8c6fdb90d823e6ac17bc Mon Sep 17 00:00:00 2001
+From: ryanevanwolf <ryanevanwolf@gmail.com>
+Date: Wed, 2 Dec 2026 21:05:09 +0200
+Subject: [PATCH] peta 2023.2 kernel and driver only
+
+---
+ Makefile  | 20 ++++++++------------
+ mpu6050.c |  5 +----
+ 2 files changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index e9dd93d..220c3a8 100755
+--- a/Makefile
++++ b/Makefile
+@@ -1,18 +1,14 @@
+-KERNELDIR := /home/dar/Project/linux/kernal_source/linux-imx-rel_imx_4.1.15_2.1.0_ga_alientek/
+-CURRENT_PATH := $(shell pwd)
+-
+ obj-m := mpu6050.o
+ 
+-build: kernel_modules
++SRC := $(shell pwd)
+ 
+-kernel_modules:
+-	$(MAKE) -C $(KERNELDIR) M=$(CURRENT_PATH) modules
+-	date
+-	$(CC) mpu6050Demo.c -o mpu6050Demo -Wall -pthread -O2
++all:
++	$(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules
+ 
+-install:
+-	scp mpu6050Demo mpu6050.ko root@192.168.192.5:/home/root
++modules_install:
++	$(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules_install
+ 
+ clean:
+-	$(MAKE) -C $(KERNELDIR) M=$(CURRENT_PATH) clean
+-	rm mpu6050Demo -rf
+\ No newline at end of file
++	rm -f *.o *~ core .depend .*.cmd *.ko *.mod *.mod.c
++	rm -f Module.markers Module.symvers modules.order
++	rm -rf .tmp_versions Modules.symvers
+\ No newline at end of file
+diff --git a/mpu6050.c b/mpu6050.c
+index 6583f78..18ab0e2 100644
+--- a/mpu6050.c
++++ b/mpu6050.c
+@@ -1,7 +1,6 @@
+ #include <linux/types.h>
+ #include <linux/kernel.h>
+ #include <linux/delay.h>
+-#include <linux/ide.h>
+ #include <linux/init.h>
+ #include <linux/module.h>
+ #include <linux/errno.h>
+@@ -12,7 +11,6 @@
+ #include <linux/semaphore.h>
+ #include <linux/timer.h>
+ #include <linux/i2c.h>
+-#include <asm/mach/map.h>
+ #include <asm/uaccess.h>
+ #include <asm/io.h>
+ #include "mpu6050reg.h"
+@@ -213,7 +211,7 @@ static int mpu6050_probe(struct i2c_client *client, const struct i2c_device_id *
+ 	return 0;
+ }
+ 
+-static int mpu6050_remove(struct i2c_client *client)
++static void mpu6050_remove(struct i2c_client *client)
+ {
+ 	/* 删除设备 */
+ 	cdev_del(&mpu6050dev.cdev);
+@@ -222,7 +220,6 @@ static int mpu6050_remove(struct i2c_client *client)
+ 	/* 注销掉类和设备 */
+ 	device_destroy(mpu6050dev.class, mpu6050dev.devid);
+ 	class_destroy(mpu6050dev.class);
+-	return 0;
+ }
+ 
+ /* 传统匹配方式ID列表 */
+-- 
+2.34.1
+

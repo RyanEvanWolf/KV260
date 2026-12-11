@@ -3,6 +3,10 @@ config gpio-demo
 	 bool "gpio-demo"
 	 help
 	
+config mpu6050-drv  
+	 bool "mpu6050-drv"
+	 help
+	
 config packagegroup-petalinux-kria  
 	 bool "packagegroup-petalinux-kria"
 	 help

@@ -4087,7 +4087,8 @@ CONFIG_Init-manager-systemd=y
 # user packages 
 #
 # CONFIG_gpio-demo is not set
-CONFIG_packagegroup-petalinux-kria=y
+# CONFIG_mpu6050-drv is not set
+# CONFIG_packagegroup-petalinux-kria is not set
 # CONFIG_peekpoke is not set
 
 #
