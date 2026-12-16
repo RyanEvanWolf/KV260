@@ -1,5 +1,5 @@
 ```
 petalinux-package --wic \
-  --wks components/utils/rootfs.wks \
+  --wks ../Utils/rootfs.wks \
   --bootfiles "boot.scr Image system.dtb"
 ```

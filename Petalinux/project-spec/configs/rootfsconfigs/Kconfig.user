@@ -1,0 +1,22 @@
+menu "user packages " 
+config gpio-demo  
+	 bool "gpio-demo"
+	 help
+	
+config mpu6050-drv  
+	 bool "mpu6050-drv"
+	 help
+	
+config packagegroup-petalinux-kria  
+	 bool "packagegroup-petalinux-kria"
+	 help
+	
+config peekpoke  
+	 bool "peekpoke"
+	 help
+	
+config pmod  
+	 bool "pmod"
+	 help
+	
+endmenu
