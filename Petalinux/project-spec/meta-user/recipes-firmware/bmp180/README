@@ -1,0 +1,36 @@
+# BMP180 Sensor
+
+![Image](Images/image.png)
+
+Uses the IIC_PMOD hardware project as a base.
+Connects I2C through PMOD, and adds an overlay to allow the AXI-IIC block to behave as single master.
+The [BMP180-poll](../../recipes-apps/bmp180-poll/files/bmp180-poll.cpp) app runs a full userspace sequence on top of this firmware.
+
+## Basic Checks
+
+```
+xmutil loadapp bmp180
+```
+### Overlay applied succesfully
+
+```
+root@peta:~# i2cdetect -l
+i2c-1	i2c       	Cadence I2C at ff030000         	I2C adapter
+i2c-2	i2c       	ZynqMP DP AUX                   	I2C adapter
+i2c-3	i2c       	xiic-i2c a0000000.i2c           	I2C adapter
+```
+### Device can be Scanned at default address and CHIP ID query @ 0xD0 returns expected 0x55
+```
+root@peta:~# i2cdetect -y 3
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         08 -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- 77                         
+root@peta:~# i2cget -y 3 0x77 0xd0
+0x55
+```

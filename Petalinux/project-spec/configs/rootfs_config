@@ -4086,11 +4086,13 @@ CONFIG_Init-manager-systemd=y
 #
 # user packages 
 #
+CONFIG_bmp180=y
+CONFIG_bmp180-poll=y
 # CONFIG_gpio-demo is not set
-CONFIG_mpu6050-drv=y
+# CONFIG_mpu6050-drv is not set
 # CONFIG_packagegroup-petalinux-kria is not set
 # CONFIG_peekpoke is not set
-CONFIG_pmod=y
+# CONFIG_pmod is not set
 
 #
 # PetaLinux RootFS Settings

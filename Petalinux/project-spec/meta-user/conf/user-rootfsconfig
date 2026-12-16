@@ -6,3 +6,5 @@ CONFIG_peekpoke
 CONFIG_packagegroup-petalinux-kria
 CONFIG_mpu6050-drv
 CONFIG_pmod
+CONFIG_bmp180
+CONFIG_bmp180-poll

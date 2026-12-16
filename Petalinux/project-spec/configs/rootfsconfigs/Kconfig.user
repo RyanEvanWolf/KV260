@@ -1,4 +1,12 @@
 menu "user packages " 
+config bmp180  
+	 bool "bmp180"
+	 help
+	
+config bmp180-poll  
+	 bool "bmp180-poll"
+	 help
+	
 config gpio-demo  
 	 bool "gpio-demo"
 	 help
