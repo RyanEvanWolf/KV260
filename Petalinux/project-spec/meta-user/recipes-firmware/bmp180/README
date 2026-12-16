@@ -1,10 +1,11 @@
 # BMP180 Sensor
 
-![Image](Images/image.png)
-
 Uses the IIC_PMOD hardware project as a base.
 Connects I2C through PMOD, and adds an overlay to allow the AXI-IIC block to behave as single master.
 The [BMP180-poll](../../recipes-apps/bmp180-poll/files/bmp180-poll.cpp) app runs a full userspace sequence on top of this firmware.
+
+![Image](Images/image.png)
+![Connection](Images/20261216_151151.jpg)
 
 ## Basic Checks
 
