@@ -1,0 +1,25 @@
+# MPU6050-demo
+userspace demo code from the [driver](https://github.com/LitchiCheng/mpu6050-linux) repo.
+Requires the mpu6050 firmware to be loaded, and mpu6050-drv running.
+
+```
+xmutil loadapps mpu6050
+insmod /lib/modules/6.1.5-xilinx-v2023.1/extra/mpu6050.ko
+
+ADC value:
+gx = -38, gy = -13, gz = -30
+ax = 234, ay = 15, az = 1903
+temp = -2596
+TRUE value:act gx = -2.32°/S, act gy = -0.79°/S, act gz = -1.83°/S
+act ax = 0.11g, act ay = 0.01g, act az = 0.93g
+act temp = 16.98°C
+
+ADC value:
+gx = -40, gy = -7, gz = -28
+ax = 238, ay = 28, az = 1918
+temp = -2593
+TRUE value:act gx = -2.44°/S, act gy = -0.43°/S, act gz = -1.71°/S
+act ax = 0.12g, act ay = 0.01g, act az = 0.94g
+act temp = 16.99°C
+...
+```
