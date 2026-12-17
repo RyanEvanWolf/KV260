@@ -1,0 +1,67 @@
+# MPU6050 Sensor
+
+Uses the IIC_PMOD hardware project as a base.
+Connects I2C through PMOD, and adds an overlay to allow the AXI-IIC block to behave as single master.
+Additionally, with the [Userspace App](../../recipes-apps/mpu6050-demo) and patched [Driver](../../recipes-modules/mpu6050-drv) can query the temp, gyro, and accelerometer.
+
+![MPU6050](Images/20261217_201345.jpg)
+
+## Basic Checks
+
+```
+xmutil loadapp mpu6050
+```
+### NOTES
+
+The driver in its current condition doesn't auto trigger the load in it's current state.
+Manually loading it is necessary
+
+```
+insmod /lib/modules/6.1.5-xilinx-v2023.1/extra/mpu6050.ko
+```
+
+dmesg output
+
+```
+[  451.034326] mpu6050 ID = 0X68
+```
+
+### Run App
+
+```
+./mpu6050-demo
+
+root@peta:~# mpu6050-demo 
+
+ADC value:
+gx = -39, gy = -20, gz = -28
+ax = 261, ay = 32, az = 1921
+temp = -2586
+TRUE value:act gx = -2.38°/S, act gy = -1.22°/S, act gz = -1.71°/S
+act ax = 0.13g, act ay = 0.02g, act az = 0.94g
+act temp = 17.01°C
+
+ADC value:
+gx = -45, gy = -35, gz = -28
+ax = 234, ay = 2, az = 1969
+temp = -2588
+TRUE value:act gx = -2.74°/S, act gy = -2.13°/S, act gz = -1.71°/S
+act ax = 0.11g, act ay = 0.00g, act az = 0.96g
+act temp = 17.00°C
+
+ADC value:
+gx = -41, gy = -14, gz = -26
+ax = 239, ay = 43, az = 1924
+temp = -2593
+TRUE value:act gx = -2.50°/S, act gy = -0.85°/S, act gz = -1.59°/S
+act ax = 0.12g, act ay = 0.02g, act az = 0.94g
+act temp = 16.99°C
+
+ADC value:
+gx = -35, gy = -8, gz = -27
+ax = 227, ay = 8, az = 1899
+temp = -2590
+TRUE value:act gx = -2.13°/S, act gy = -0.49°/S, act gz = -1.65°/S
+act ax = 0.11g, act ay = 0.00g, act az = 0.93g
+act temp = 17.00°C
+```

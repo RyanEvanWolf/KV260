@@ -4086,10 +4086,12 @@ CONFIG_Init-manager-systemd=y
 #
 # user packages 
 #
-CONFIG_bmp180=y
-CONFIG_bmp180-poll=y
+# CONFIG_bmp180 is not set
+# CONFIG_bmp180-poll is not set
 # CONFIG_gpio-demo is not set
-# CONFIG_mpu6050-drv is not set
+CONFIG_mpu6050=y
+CONFIG_mpu6050-demo=y
+CONFIG_mpu6050-drv=y
 # CONFIG_packagegroup-petalinux-kria is not set
 # CONFIG_peekpoke is not set
 # CONFIG_pmod is not set

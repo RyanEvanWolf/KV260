@@ -1,0 +1,12 @@
+&axi_iic_0 {
+    status = "okay";
+    single-master;
+
+    mpu6050:mpu6050@68 {
+        compatible = "dar,mpu6050";
+        reg = <0x68>;
+        status = "okay";
+    };
+
+};
+

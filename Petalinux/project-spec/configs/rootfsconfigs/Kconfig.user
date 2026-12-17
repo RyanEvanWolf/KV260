@@ -11,6 +11,14 @@ config gpio-demo
 	 bool "gpio-demo"
 	 help
 	
+config mpu6050  
+	 bool "mpu6050"
+	 help
+	
+config mpu6050-demo  
+	 bool "mpu6050-demo"
+	 help
+	
 config mpu6050-drv  
 	 bool "mpu6050-drv"
 	 help

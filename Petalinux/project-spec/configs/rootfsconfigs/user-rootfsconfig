@@ -8,3 +8,5 @@ CONFIG_mpu6050-drv
 CONFIG_pmod
 CONFIG_bmp180
 CONFIG_bmp180-poll
+CONFIG_mpu6050
+CONFIG_mpu6050-demo
